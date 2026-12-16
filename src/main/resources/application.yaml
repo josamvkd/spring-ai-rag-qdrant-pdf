@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: spring-ai-rag-pdf
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        model: gpt-5.6-terra
+    vectorstore:
+      qdrant:
+        initialize-schema: true
+        host: localhost
+        port: 6334
+        collection-name: spring-ai-rag-qdrant-pdf
+
+  #Clean up the Qdrant container after the application stops
+  docker:
+    compose:
+      stop:
+        command: DOWN
+server:
+    port: 9292
